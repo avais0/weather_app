@@ -1,12 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import Weather from "./components/Weather";
 
 const App = () => {
-  return (
-    <div className="app">
-     <Weather/>
-      
+  const [theme, setTheme] = useState("theme-default");
 
+  return (
+    <div className={`app ${theme}`}>
+      <Weather onThemeChange={setTheme} />
     </div>
   );
 };

@@ -1,18 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-
-*{
-  margin: auto;
+* {
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
-   font-family: "Poppins", sans-serif;
-
+  font-family: 'Outfit', sans-serif;
 }
 
-.app{
-  min-height: 100vh;
-  display: grid;
-  background:#e2d4ff;
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-bg-hover: rgba(255, 255, 255, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.45);
+  --accent-color: #00f2fe;
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  --transition-speed: 0.5s;
+}
 
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: #0f172a;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background var(--transition-speed) ease;
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* Dynamic Weather Theme Backgrounds */
+.theme-default {
+  background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+}
+
+.theme-clear {
+  background: linear-gradient(135deg, #1d976c, #93f9b9, #11998e, #38ef7d);
+}
+
+.theme-clear-night {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.theme-clouds {
+  background: linear-gradient(135deg, #3a7bd5, #3a6073, #2b5876, #4e4376);
+}
+
+.theme-rain {
+  background: linear-gradient(135deg, #1f1c2c, #928dab, #2c3e50, #000000);
+}
+
+.theme-snow {
+  background: linear-gradient(135deg, #83a4d4, #b6fbff, #ece9e6);
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-bg-hover: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.theme-thunderstorm {
+  background: linear-gradient(135deg, #0f0c20, #15102a, #06020f, #2b1055);
+}
+
+.theme-mist {
+  background: linear-gradient(135deg, #757f9a, #d7dde8, #bdc3c7);
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
